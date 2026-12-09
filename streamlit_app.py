@@ -120,11 +120,13 @@ if question:
         role = "model" if message["role"] == "assistant" else "user"
         history.append(types.Content(role=role, parts=[types.Part(text=message["content"])]))
 
-    response = client.models.generate_content(
-        model="gemini-3.6-flash",
-        contents=history,
-        config=types.GenerateContentConfig(system_instruction=system_prompt),
-    )
+    # Show "Thinking..." while we wait for the answer
+    with st.spinner("Thinking..."):
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=history,
+            config=types.GenerateContentConfig(system_instruction=system_prompt),
+        )
     answer = response.text
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
